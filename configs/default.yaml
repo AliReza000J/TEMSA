@@ -1,0 +1,108 @@
+seed: 42
+device: "mps"
+
+dataset:
+  name: "fi2010"
+  path: "data/lob.h5"
+
+  input_dim: 144
+  window: 15
+
+  horizons:
+    - 10
+    - 20
+    - 30
+    - 50
+    - 100
+
+  # Standardization using training-fold statistics.
+  normalization: "std"
+
+  num_classes: 3
+  batch_size: 128
+
+  # No resampling in the primary experiment.
+  class_resampling: false
+
+
+model:
+  name: "temsa"
+  backbone: "cnn"
+
+  cnn:
+    channels: 256
+    kernel_size: 5
+
+  lstm:
+    hidden_dim: 256
+    num_layers: 1
+
+  temsa:
+    depths:
+      - 3
+      - 5
+      - 10
+      - 15
+
+    feature_dim: 256
+    classifier_hidden_dim: 512
+
+    dropout: 0.5
+
+    learnable_weights: true
+    use_aggregation_relu: true
+    force_full_window_depth: true
+
+  tabl:
+    dropout: 0.1
+
+  bof:
+    split_horizon: 5
+    n_codewords: 256
+    n_conv: 256
+    use_scaling: true
+    dropout: 0.5
+
+
+training:
+  optimizer: "adam"
+
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+
+  epochs: 20
+
+  scheduler:
+    name: "exponential"
+    gamma: 0.9
+
+  loss:
+    name: "cross_entropy"
+    class_weighted: false
+
+  # Independent random seeds for repeated experiments.
+  seeds:
+    - 42
+    - 43
+    - 44
+
+
+evaluation:
+  folds: 9
+
+  metrics:
+    - accuracy
+    - precision_macro
+    - recall_macro
+    - f1_macro
+    - kappa
+
+  save_predictions: true
+  save_checkpoints: false
+
+
+output:
+  directory: "results"
+
+  save_fold_results: true
+  save_summary: true

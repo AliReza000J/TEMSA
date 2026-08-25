@@ -1,0 +1,52 @@
+{
+  "protocol": {
+    "seed": 42,
+    "horizon": 10,
+    "fold": 9,
+    "fold_index": 8,
+    "device": "mps",
+    "batch_size": 1,
+    "warmup_iterations": 100,
+    "measured_iterations": 1000,
+    "metrics": [
+      "Parameters",
+      "GFLOPs/sample",
+      "Inference latency",
+      "Throughput"
+    ],
+    "latency_statistics": [
+      "mean",
+      "median",
+      "std"
+    ]
+  },
+  "results": [
+    {
+      "model": "temsa-cnn",
+      "parameters": 326339,
+      "gflops_per_sample": 0.022403075,
+      "inference_latency_mean_ms": 0.5238962616422214,
+      "inference_latency_median_ms": 0.515583495143801,
+      "inference_latency_std_ms": 0.057169218513794265,
+      "throughput_samples_per_sec": 1908.7748342875536
+    },
+    {
+      "model": "temsa-cnn-independent",
+      "parameters": 880067,
+      "gflops_per_sample": 0.022403075,
+      "inference_latency_mean_ms": 0.5129562594811432,
+      "inference_latency_median_ms": 0.5065829900559038,
+      "inference_latency_std_ms": 0.031338408770307295,
+      "throughput_samples_per_sec": 1949.4839599218517
+    },
+    {
+      "model": "cnn-baseline",
+      "parameters": 317699,
+      "gflops_per_sample": 0.005802755,
+      "inference_latency_mean_ms": 0.26843433280009776,
+      "inference_latency_median_ms": 0.26677048299461603,
+      "inference_latency_std_ms": 0.02292580382723758,
+      "throughput_samples_per_sec": 3725.3058860570454
+    }
+  ]
+}
